@@ -1,22 +1,40 @@
-# Synthetic Data Effects on Real Data (Airbnb Price Prediction)
+Markdown
+# AI-Generated Synthetic Data for Airbnb Price Prediction
 
-An empirical machine learning experiment evaluating how progressively replacing real training data with synthetic samples (from 0% to 100%) affects regression performance on Seattle Airbnb listings.
+An end-to-end experiment evaluating **neural synthetic tabular data** generated via `CTGANSynthesizer` (from **SDV** / **PyTorch**) across progressive replacement ratios (**0% to 100%**) for predicting Airbnb listing prices (`price`) with an `XGBRegressor` pipeline.
 
-## Experiment Overview
-- **Model:** XGBoost Regressor (n_estimators=300, max_depth=5, learning_rate=0.1)
-- **Preprocessing:** Median imputation & StandardScaler for numeric features, Most-Frequent imputation & One-Hot Encoding for categoricals, and TF-IDF (max_features=300) for listing descriptions.
-- **Synthetic Data Generation:** Bootstrap resampling with Gaussian noise injection on continuous features and target price, plus random text permutation.
+## Project Structure
 
-## Results Summary
-| Synthetic Ratio | RMSE | MAE | R2 |
-| :--- | :---: | :---: | :---: |
-| 0% (Baseline) | 44.66 | 26.68 | 0.7542 |
-| 20% | 46.51 | 27.03 | 0.7335 |
-| 40% | 47.23 | 27.23 | 0.7252 |
-| 60% | 48.50 | 28.19 | 0.7102 |
-| 80% | 48.86 | 28.44 | 0.7059 |
-| 100% | 47.76 | 28.47 | 0.7190 |
+```text
+AI data using torch/
+├── data/
+│   └── listings.csv
+├── notebook/
+│   └── notebook.ipynb
+├── outputs/
+│   └── ai_synthetic_results.csv
+├── torch.venv/
+├── .gitignore
+├── requirements.txt
+└── README.md
+Setup & Execution
+Activate the virtual environment (torch.venv):
 
-## How to Run
+Bash
+source torch.venv/bin/activate
+Install dependencies:
+
+Bash
 pip install -r requirements.txt
-jupyter notebook "synthetic data effects note book.ipynb"
+Open notebook/notebook.ipynb in VS Code / Jupyter, select the torch.venv kernel, and run the pipeline cells sequentially from data loading and preprocessing to baseline evaluation, CTGANSynthesizer training/sampling, and the 0%–100% synthetic ratio sweep.
+
+Baseline Reference (0% Synthetic)
+On the held-out test split (XGBRegressor with numeric median imputation + scaling, categorical imputation + one-hot encoding, and TF-IDF on combined listing descriptions):
+
+RMSE: 43.51
+
+MAE: 26.25
+
+R²: 0.7668
+
+Progressive ratio metrics (0%, 20%, 40%, 60%, 80%, 100% synthetic) are exported to outputs/ai_synthetic_results.csv.

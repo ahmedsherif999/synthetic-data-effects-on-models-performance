@@ -1,5 +1,19 @@
-.ipynb_checkpoints/
+# Virtual environments & caches
+torch.venv/
+venv/
+.venv/
 __pycache__/
 *.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
 .DS_Store
-.env
+
+# Model checkpoints & large artifacts (optional)
+*.pt
+*.pth
+*.pkl
+*.joblib
+
+# Keep dataset & final experiment CSV if desired, or ignore raw dumps
+# data/listings.csv
